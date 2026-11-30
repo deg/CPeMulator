@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CPeMulator</title>
 <meta name="description" content="Genuine CP/M 2.2 on an emulated Z80, running in your browser.">
+<!-- The one address search engines should index; sitemap.xml and robots.txt
+     name the same URL, and web/smoke.mjs checks that the three agree. -->
+<link rel="canonical" href="https://cpemulator.degel.com/">
+<!-- Cloudflare Web Analytics: the only external request this page makes, as on
+     degel.com. A module script, so deferred: it cannot delay the page, and if it
+     is blocked or fails to load the page is unaffected and simply does not
+     report. It sets no cookie and does no fingerprinting, so there is no consent
+     banner. The token is public; it names cpemulator.degel.com's own site. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e52f085dbba748bd8456102c11a80869"}'></script>
 <!-- The Degel favicon, as on degel.com (copied from its repo: favicon.ico,
      apple-touch-icon.png, and assets/degel-emblem.svg as favicon.svg). -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -260,7 +269,8 @@
         then boots the genuine Digital Research CP/M 2.2, the same code that ran
         on real hardware, rather than imitating it. The fresh disk holds DRI's own
         utilities, which DRI's successor allows anyone to redistribute. Everything
-        runs in your browser; nothing you type or upload is sent anywhere.</p>
+        runs in your browser; nothing you type or upload is sent anywhere. The
+        page counts visits with Cloudflare Web Analytics, which sets no cookie.</p>
       <p><a href="https://github.com/deg/CPeMulator">Source code and documentation</a>
         on GitHub, under the MIT license.</p>
     </details>

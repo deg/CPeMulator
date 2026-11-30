@@ -104,6 +104,8 @@ SUBMIT). Try `DIR`, `STAT`, or assemble DRI's sample program:
   and Linux, which WordStar and Turbo Pascal need): use the **Ctrl-W**,
   **Ctrl-T** and **Ctrl-N** buttons under the screen, or **Ctrl + …** then any key.
 - **Speed** sets the emulated clock: 4 MHz by default, or **Max**.
+- **Visits are counted** with Cloudflare Web Analytics, which sets no cookie. It
+  sees that the page was loaded, never what you type or put on the disk.
 
 The page's own help (below the screen) covers CP/M basics, wildcards and the
 library. The desktop version adds a debug monitor, several drives and real files on

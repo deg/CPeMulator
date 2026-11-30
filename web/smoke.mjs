@@ -148,6 +148,22 @@ check("the web library matches the desktop's", () => {
   if (insecure.length) return `downloaded over plain HTTP: ${insecure.map((i) => i.id)}`;
   return sameRules ? null : "exclude rules differ from EXTRAS + NOISE";
 });
+// What the site tells search engines and the visit counter (dev-docs/browser.md,
+// "Visits and search engines"): the page's canonical URL, robots.txt's sitemap
+// and the sitemap's one URL must agree, and the page must carry the beacon.
+check("the page, robots.txt and sitemap.xml name one URL", () => {
+  const site = "https://cpemulator.degel.com/";
+  const www = (f) => readFileSync(new URL(`./www/${f}`, import.meta.url), "utf8");
+  const page = www("index.html");
+  const problems = [];
+  if (!page.includes(`<link rel="canonical" href="${site}">`)) problems.push("no canonical link");
+  if (!/<script type="module" src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js" data-cf-beacon='\{"token": "[0-9a-f]{32}"\}'><\/script>/.test(page))
+    problems.push("no analytics beacon");
+  if (!www("robots.txt").includes(`\nSitemap: ${site}sitemap.xml\n`)) problems.push("robots.txt names another sitemap");
+  const locs = [...www("sitemap.xml").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  if (locs.join() !== site) problems.push(`sitemap lists ${locs}`);
+  return problems.length ? problems.join("; ") : null;
+});
 check("zipPaths lists an archive's files without unpacking it", () => {
   const zip = readFileSync(new URL("../crates/web/tests/fixtures/sample.zip", import.meta.url));
   const paths = Emulator.zipPaths(zip).join(",");

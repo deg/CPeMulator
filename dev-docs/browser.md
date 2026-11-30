@@ -130,7 +130,10 @@ the page doesn't ask there. **Restart CP/M** asks the same way.
   documentation for the site; keep it in step with the page and the README.
 - `vendor/xterm/`: xterm.js 6.0.0, the terminal widget, copied unchanged with its MIT
   license (`VERSION` records the source and hash). It is vendored rather than loaded
-  from a CDN so the site depends on no third party at run time and works offline.
+  from a CDN so the emulator needs no third party at run time and works offline.
+  The page's one external request is the visit counter (see
+  [Visits and search engines](#visits-and-search-engines)), which it can do without.
+- `robots.txt` and `sitemap.xml`: for search engines, also described there.
 
 The terminal is a fixed 80x24, like the terminals CP/M software was written for. On
 a narrow screen it scrolls sideways rather than shrinking.
@@ -356,6 +359,46 @@ hand from the Actions tab). The custom domain `cpemulator.degel.com` (a DNS CNAM
 `deg.github.io`) is set in the repository's Pages settings. A workflow-built site
 ignores a `CNAME` file. Pages must be enabled once, with "GitHub Actions" as its
 source.
+
+## Visits and search engines
+
+**Counting visits.** The page counts visits with Cloudflare Web Analytics, as
+degel.com does (its tag is in `src/_meta.html` of the public
+[degel.com repo](https://github.com/deg/degel), whose `check.py` and `test_check.py`
+allow that one external script and no other). It is one `<script type="module">`
+tag in `index.html`'s `<head>`, carrying cpemulator.degel.com's own token, kept
+separate from degel.com's so the two sites' numbers stay apart. The token is
+public by design. It was made by hand in the Cloudflare dashboard (Analytics &
+Logs, then Web Analytics); the site's DNS is not on Cloudflare and need not be.
+
+- **No cookie, no fingerprint, so no consent banner.** The page's About text says
+  that visits are counted. Nothing the user types or uploads is sent.
+- **No custom events.** This service counts page views and load times only. Counting
+  something inside the page (a program run, a disk saved) would need a different
+  service.
+- **The page does not depend on it.** A module script is deferred, so the beacon
+  cannot delay the page; if an ad blocker stops it (several do) or it fails to
+  load, the emulator runs exactly the same and the visit is not counted.
+- **What else gets counted.** The developer's own visits (there is no exclude-me
+  setting), and automated visits: the degel.com repo's `make_toy_shots.py` drives
+  the live page in a headless browser to retake its picture of the site.
+- **Local runs.** Under `make web-serve` the beacon loads, but its report is
+  refused (seen in Chrome, 2026-11-30), so visits to localhost should not count.
+- **If the page ever gets a Content Security Policy**, it must allow
+  `script-src https://static.cloudflareinsights.com` and
+  `connect-src https://cloudflareinsights.com`, where the beacon sends its report
+  (`/cdn-cgi/rum`).
+
+To check it works: load the live page with any ad blocker off and look in the
+browser's developer tools, Network tab, for `beacon.min.js` and the report it
+sends; the visit shows in the dashboard within minutes.
+
+**Search engines.** `index.html` has a `<link rel="canonical">`, `sitemap.xml`
+lists that same one URL, and `robots.txt` allows everything and names the sitemap.
+`web/smoke.mjs` checks that the three agree and that the beacon tag is present.
+Google Search Console already covers the site through degel.com's domain property;
+the sitemap is submitted there and in Bing Webmaster Tools by hand. A new page
+must be added to `sitemap.xml`.
 
 ## Not in the browser (yet)
 
