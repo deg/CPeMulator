@@ -9,9 +9,9 @@
 //! `q = y & 1`. This compact, table-driven decode covers the whole unprefixed
 //! map far more reliably than ~250 hand-written arms.
 //!
-//! This task (`cpemu-yd5.2`) implements the unprefixed ("8080 base") opcodes
-//! with Z80 semantics. The `CB`/`DD`/`ED`/`FD` prefix bytes remain
-//! [`Stop::Illegal`] until the Z80-extensions task (`cpemu-yd5.3`).
+//! This module implements the unprefixed ("8080 base") opcodes with Z80
+//! semantics. The `CB`, `ED` and `DD`/`FD` prefixes hand off to the `cb`, `ed`
+//! and `index` modules.
 
 use crate::bus::Bus;
 use crate::index::Index;
