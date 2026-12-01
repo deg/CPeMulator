@@ -131,8 +131,10 @@ the page doesn't ask there. **Restart CP/M** asks the same way.
 - `vendor/xterm/`: xterm.js 6.0.0, the terminal widget, copied unchanged with its MIT
   license (`VERSION` records the source and hash). It is vendored rather than loaded
   from a CDN so the emulator needs no third party at run time and works offline.
-  The page's one external request is the visit counter (see
+  The only external request the page makes as it loads is the visit counter (see
   [Visits and search engines](#visits-and-search-engines)), which it can do without.
+  After that, only **Get software** reaches out, to the archive sites the visitor
+  picks from.
 - `robots.txt` and `sitemap.xml`: for search engines, also described there.
 
 The terminal is a fixed 80x24, like the terminals CP/M software was written for. On
@@ -387,7 +389,10 @@ Logs, then Web Analytics); the site's DNS is not on Cloudflare and need not be.
 - **If the page ever gets a Content Security Policy**, it must allow
   `script-src https://static.cloudflareinsights.com` and
   `connect-src https://cloudflareinsights.com`, where the beacon sends its report
-  (`/cdn-cgi/rum`).
+  (`/cdn-cgi/rum`). Get software would need the archive hosts in `library.json`
+  too (`web.archive.org`, `archive.org`, `www.bdsoft.com`): in `connect-src` for
+  the reachability check `main.js` makes first, and in `frame-src` for the
+  hidden frame that starts each download.
 
 To check it works: load the live page with any ad blocker off and look in the
 browser's developer tools, Network tab, for `beacon.min.js` and the report it
